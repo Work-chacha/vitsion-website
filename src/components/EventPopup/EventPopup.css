@@ -1,0 +1,254 @@
+/* Brigold is a DEMO font ("For Personal Use"): get a commercial/web licence before going live,
+   or swap the first family in --event-display-font for a licensed one. */
+@font-face {
+  font-family: "Brigold";
+  src: url("../../assets/fonts/Brigold-DEMO.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Marathon";
+  src: url("../../assets/fonts/Marathon.otf") format("opentype");
+  font-display: swap;
+}
+
+.event-popup {
+  --event-display-font: "Marathon", "Bebas Neue", "Oswald", sans-serif;
+  --event-body-font: "Geist", "Inter", system-ui, sans-serif;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgba(0, 0, 0, 0.86);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-family: var(--event-body-font);
+  color: #f4f4f5;
+  animation: event-popup-fade 0.25s ease both;
+}
+
+.event-popup__stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 40px;
+}
+
+.event-popup__close {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.event-popup__close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.event-popup__close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ---- left: holo poster card ---- */
+.event-popup__poster {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  animation: event-popup-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* fixed width on desktop (the column shrink-wraps, so % widths would collapse);
+   capped so the whole card stays on screen on short windows */
+.event-popup__poster .holo-poster-card {
+  width: min(var(--hpc-max), calc((100dvh - 80px) * var(--hpc-ratio)));
+}
+
+.event-popup__card-title {
+  --fit: 1;
+  margin: 0;
+  font-family: var(--event-display-font);
+  font-size: calc(9cqw * var(--fit));
+  font-weight: 400;
+  /* tall enough for display fonts whose capitals drop below the baseline (Brigold);
+     no overflow clipping, FitTitle already keeps it to the width */
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #f4f4f5;
+}
+
+.event-popup__card-meta {
+  font-size: 3.3cqw;
+  color: rgba(244, 244, 245, 0.6);
+  letter-spacing: 0.01em;
+}
+
+/* ---- right: info card ---- */
+.event-popup__info {
+  width: 560px;
+  max-width: 100%;
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 28px 28px 20px;
+  border-radius: 24px;
+  background: #0b0b0b;
+  box-shadow:
+    0 22px 44px -20px rgba(0, 0, 0, 0.8),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+  animation: event-popup-rise 0.45s 0.06s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.event-popup__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.event-popup__label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(244, 244, 245, 0.5);
+}
+
+.event-popup__date {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(244, 244, 245, 0.75);
+  white-space: nowrap;
+}
+
+.event-popup__title {
+  margin: 10px 0 16px;
+  font-family: var(--event-display-font);
+  /* sized for Marathon (capitals ~0.68em tall). If switching back to Brigold, use about
+     clamp(38px, 4.6vw, 64px) with line-height 1.28: its capitals are ~1.2em tall. */
+  font-size: clamp(48px, 6.2vw, 88px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.event-popup__text {
+  margin: 0 0 22px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  letter-spacing: -0.005em;
+  color: rgba(244, 244, 245, 0.72);
+  white-space: pre-line;
+}
+
+.event-popup__gallery {
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.event-popup__gallery-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+
+.event-popup__gallery-head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.event-popup__gallery-head span {
+  font-size: 12.5px;
+  color: rgba(244, 244, 245, 0.5);
+}
+
+/* masonry columns: every photo keeps its own aspect ratio */
+.event-popup__grid {
+  columns: 2;
+  column-gap: 10px;
+}
+
+.event-popup__grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 10px;
+  border-radius: 12px;
+  background: #151515;
+  break-inside: avoid;
+}
+
+/* ---- tablet / mobile: stack the cards, the whole popup scrolls ---- */
+@media (max-width: 960px) {
+  .event-popup__stage {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 28px;
+    padding: 76px 16px 32px;
+  }
+
+  .event-popup__poster {
+    width: 100%;
+  }
+
+  .event-popup__poster .holo-poster-card {
+    width: min(360px, 100%);
+  }
+
+  .event-popup__info {
+    width: min(560px, 100%);
+    max-height: none;
+    overflow: visible;
+    padding: 22px 20px 16px;
+  }
+
+  .event-popup__close {
+    top: 16px;
+    right: 16px;
+    background: rgba(30, 30, 30, 0.85);
+  }
+}
+
+@media (max-width: 420px) {
+  .event-popup__grid {
+    columns: 1;
+  }
+}
+
+@keyframes event-popup-fade {
+  from { opacity: 0; }
+}
+
+@keyframes event-popup-rise {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-popup,
+  .event-popup__poster,
+  .event-popup__info {
+    animation: none;
+  }
+}

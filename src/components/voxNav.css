@@ -1,0 +1,162 @@
+/* Top navigation in the Vox cut-paper style: a torn newsprint strip with comic lettering.
+   Hovering a link slaps a coloured paper tag behind it; the current page sits on yellow with a marker underline. */
+
+.vox-nav {
+  --vn-ink: #15130f;
+  --vn-paper: #f4efe2;
+  --vn-grain: url("../assets/textures/grain-nav.webp");
+}
+
+/* ---------- brand ---------- */
+.vox-nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.3));
+}
+.vox-nav__chip {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 48px;
+  background: var(--vn-grain), #111;
+  clip-path: polygon(3% 6%, 28% 0, 55% 5%, 82% 0, 100% 8%, 96% 36%, 100% 64%, 95% 100%, 66% 95%, 38% 100%, 10% 96%, 0 70%, 4% 40%);
+  transform: rotate(-4deg);
+}
+.vox-nav__chip img { width: 38px; height: 38px; object-fit: contain; }
+/* faint paper edge so the black chip still reads on dark pages */
+.vox-nav__chip { box-shadow: inset 0 0 0 2px rgba(244, 239, 226, 0.28); }
+/* the name uses the same live ransom-note letters as the homepage title */
+.vox-nav__name { display: block; transform: rotate(-1.5deg); }
+.vox-nav__name .vox-title { --h: 40px; }
+
+/* ---------- the strip ---------- */
+.vox-nav__strip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 22px 6px;
+  transform: rotate(-0.8deg);
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.28));
+  isolation: isolate;
+}
+.vox-nav__strip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    var(--vn-grain),
+    repeating-linear-gradient(0deg, rgba(21, 19, 15, 0.05) 0 1px, transparent 1px 6px),
+    var(--vn-paper);
+  clip-path: polygon(0.8% 10%, 0 30%, 1.2% 52%, 0.2% 74%, 1% 92%, 22% 100%, 50% 96%, 78% 100%, 99.2% 92%, 100% 70%, 98.9% 48%, 99.8% 26%, 99% 6%, 76% 0, 50% 4%, 24% 0);
+}
+
+.vox-nav__tape {
+  position: absolute;
+  top: -6px;
+  width: 54px;
+  height: 20px;
+  background: linear-gradient(rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0)), rgba(210, 200, 175, 0.75);
+  clip-path: polygon(0 10%, 8% 0, 100% 0, 94% 30%, 100% 60%, 95% 100%, 0 100%, 5% 60%);
+  z-index: 2;
+  pointer-events: none;
+}
+.vox-nav__tape--l { left: -10px; transform: rotate(-24deg); }
+.vox-nav__tape--r { right: -10px; transform: rotate(20deg); }
+
+/* ---------- links ---------- */
+.vox-nav__link {
+  --tag: #ffd21f;
+  --tag-ink: var(--vn-ink);
+  --tilt: -3deg;
+  position: relative;
+  padding: 7px 15px 5px;
+  border: 0;
+  background: none;
+  color: var(--vn-ink);
+  font: 400 21px/1 "Bangers", "Bebas Neue", sans-serif;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+  cursor: pointer;
+  isolation: isolate;
+  transition: color 0.12s steps(1, end);
+}
+.vox-nav__link--1 { --tag: #e5392b; --tag-ink: #fff8ea; --tilt: 2.5deg; }
+.vox-nav__link--2 { --tag: #2457d6; --tag-ink: #fff8ea; --tilt: -2deg; }
+
+.vox-nav__link span { position: relative; display: inline-block; transition: transform 0.2s cubic-bezier(0.3, 1.8, 0.5, 1); }
+
+/* the coloured paper tag that gets slapped behind a link */
+.vox-nav__link::before {
+  content: "";
+  position: absolute;
+  inset: 2px 3px;
+  z-index: -1;
+  background: var(--vn-grain), var(--tag);
+  clip-path: polygon(2% 8%, 30% 0, 62% 6%, 98% 0, 100% 46%, 96% 100%, 60% 94%, 26% 100%, 0 92%, 3% 50%);
+  transform: rotate(var(--tilt)) scale(0.6);
+  opacity: 0;
+  transition: transform 0.22s cubic-bezier(0.3, 1.8, 0.5, 1), opacity 0.1s steps(1, end);
+}
+.vox-nav__link:hover::before,
+.vox-nav__link:focus-visible::before {
+  opacity: 1;
+  transform: rotate(var(--tilt)) scale(1);
+}
+.vox-nav__link:hover,
+.vox-nav__link:focus-visible { color: var(--tag-ink); outline: none; }
+.vox-nav__link:hover span,
+.vox-nav__link:focus-visible span { transform: translateY(-1px) rotate(calc(var(--tilt) * -0.5)); }
+
+/* current page: always on yellow, with a red marker swipe under it */
+.vox-nav__link.is-active { --tag: #ffd21f; --tag-ink: var(--vn-ink); --tilt: -2deg; color: var(--vn-ink); }
+.vox-nav__link.is-active::before { opacity: 1; transform: rotate(var(--tilt)) scale(1); }
+.vox-nav__link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: -1px;
+  height: 4px;
+  border-radius: 4px;
+  background: #e5392b;
+  transform: rotate(-1.5deg);
+}
+
+@media (max-width: 1100px) {
+  .vox-nav__link { font-size: 18px; padding: 6px 10px 4px; }
+  .vox-nav__strip { padding: 6px 16px 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vox-nav__link::before, .vox-nav__link span { transition: none; }
+}
+
+/* ---------- phone header (logo + Menu button) in the same paper style ---------- */
+@media (max-width: 767px) {
+  .staggered-menu-header .sm-logo-img {
+    height: 40px !important;
+    padding: 4px 7px;
+    background: var(--vn-grain, none), #111;
+    clip-path: polygon(3% 6%, 28% 0, 55% 5%, 82% 0, 100% 8%, 96% 36%, 100% 64%, 95% 100%, 66% 95%, 38% 100%, 10% 96%, 0 70%, 4% 40%);
+    transform: rotate(-4deg);
+  }
+  .staggered-menu-wrapper[data-open] .staggered-menu-header .sm-logo-img { filter: none; }
+  .staggered-menu-header .sm-logo-text { display: block; letter-spacing: 0; transform: rotate(-1.5deg); }
+  .staggered-menu-header .sm-logo-text .vox-title { --h: 31px; }
+  .staggered-menu-header .sm-toggle {
+    padding: 7px 12px 5px;
+    background: #f4efe2;
+    color: #15130f !important;
+    font: 400 18px/1 "Bangers", "Bebas Neue", sans-serif !important;
+    letter-spacing: 0.08em;
+    clip-path: polygon(0 6%, 50% 0, 100% 8%, 97% 50%, 100% 94%, 50% 100%, 3% 96%, 0 50%);
+    transform: rotate(-2deg);
+  }
+}

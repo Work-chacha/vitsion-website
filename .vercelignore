@@ -1,0 +1,14 @@
+# Files that should never be uploaded to Vercel
+.env
+.env.*
+.claude
+# local design scratch: mockups, screenshots, notes
+concepts
+vox-preview
+font-compare.png
+font-compare-footer.png
+docs
+detproj.md
+public/__concepts.html
+public/__concept-marathon.otf
+public/__concept-logo.png

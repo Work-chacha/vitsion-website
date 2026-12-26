@@ -1,0 +1,14 @@
+{
+  "upcomingMovie": {
+    "images": [
+      "/Films-vox/upcoming.webp"
+    ]
+  },
+  "eventAnnouncement": {
+    "title": "Globus '26",
+    "description": "VITSION's film fest from March 2026: online contests, flagship events and workshops, all about cinema. Look back at everything that was on.",
+    "buttonText": "EXPLORE",
+    "buttonLink": "/globus",
+    "backgroundImage": "/uploads/file-1767215467035-604449331.webp"
+  }
+}

@@ -1,0 +1,168 @@
+/* Footer in the Vox cut-paper style. */
+.vfoot {
+  --grain: url("../assets/textures/grain-footer.webp");
+  --ink: #15130f;
+  position: relative;
+  z-index: 40;
+  margin-top: -18px;
+  padding: 90px clamp(20px, 5vw, 72px) 28px;
+  color: #efe7d4;
+  /* black card stock with a faint halftone glow, torn along the top */
+  background:
+    radial-gradient(circle, rgba(255, 210, 31, 0.07) 28%, transparent 32%) 0 0 / 12px 12px,
+    var(--grain),
+    #151311;
+  clip-path: polygon(0 22px, 4% 8px, 9% 20px, 14% 4px, 20% 18px, 26% 6px, 31% 21px, 37% 2px, 43% 16px, 49% 5px, 55% 20px, 61% 7px, 66% 19px, 72% 3px, 78% 17px, 84% 6px, 89% 20px, 95% 4px, 100% 16px, 100% 100%, 0 100%);
+}
+
+.vfoot__inner {
+  display: grid;
+  grid-template-columns: 1.45fr 0.7fr 1.2fr;
+  gap: clamp(36px, 5vw, 80px);
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* ---------- brand ---------- */
+.vfoot__home { display: inline-flex; align-items: center; gap: 16px; text-decoration: none; }
+.vfoot__chip {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 66px;
+  padding: 10px;
+  background: var(--grain), #ffd21f;
+  clip-path: polygon(3% 6%, 28% 0, 55% 5%, 82% 0, 100% 8%, 96% 36%, 100% 64%, 95% 100%, 66% 95%, 38% 100%, 10% 96%, 0 70%, 4% 40%);
+  transform: rotate(-5deg);
+}
+.vfoot__chip img { width: 100%; height: 100%; object-fit: contain; }
+.vfoot__name.vox-title { --h: clamp(44px, 4.6vw, 64px); }
+
+.vfoot__note {
+  max-width: 470px;
+  margin: 26px 0 0;
+  padding: 20px 24px;
+  background: var(--grain), #efe7d4;
+  color: #26221b;
+  font: 400 15px/1.65 "Special Elite", "Courier New", monospace;
+  clip-path: polygon(0 3%, 12% 0, 30% 2%, 52% 0, 74% 3%, 100% 0, 99% 30%, 100% 62%, 98% 100%, 70% 97%, 44% 100%, 18% 97%, 1% 100%, 0 60%);
+  transform: rotate(-0.8deg);
+}
+
+/* sticker social buttons */
+.vfoot__socials { display: flex; gap: 14px; margin-top: 26px; }
+.vfoot__sticker {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  color: var(--ink);
+  background: var(--grain), #efe7d4;
+  clip-path: polygon(6% 4%, 50% 0, 96% 6%, 100% 50%, 94% 96%, 50% 100%, 4% 94%, 0 50%);
+  transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.vfoot__sticker:nth-child(odd) { transform: rotate(-6deg); }
+.vfoot__sticker:nth-child(even) { transform: rotate(5deg); }
+.vfoot__sticker.is-yellow { background: var(--grain), #ffd21f; }
+.vfoot__sticker.is-red { background: var(--grain), #e5392b; color: #fff8ea; }
+.vfoot__sticker.is-blue { background: var(--grain), #2457d6; color: #fff8ea; }
+.vfoot__sticker:hover, .vfoot__sticker:focus-visible { transform: rotate(0deg) translateY(-4px) scale(1.12); outline: none; }
+
+/* ---------- columns ---------- */
+.vfoot__head {
+  display: inline-block;
+  margin: 8px 0 24px;
+  padding: 0.5em 0.85em 0.45em 1em;
+  border-radius: 3px;
+  background: linear-gradient(#f1ead8, #d9d1bd);
+  color: var(--ink);
+  font: 700 18px/1 "Oswald", "Bebas Neue", sans-serif;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.45);
+  transform: rotate(-2deg);
+}
+.vfoot__head--red { background: linear-gradient(#e5392b, #b4231a); color: #fff8ea; transform: rotate(1.5deg); }
+
+.vfoot__links { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.vfoot__tag {
+  --tag: #ffd21f;
+  --tag-ink: var(--ink);
+  --tilt: -2.5deg;
+  position: relative;
+  display: inline-block;
+  padding: 6px 14px 4px;
+  color: #efe7d4;
+  font: 400 26px/1 "Bangers", "Bebas Neue", sans-serif;
+  letter-spacing: 0.07em;
+  text-decoration: none;
+  isolation: isolate;
+}
+.vfoot__tag.is-1 { --tag: #e5392b; --tag-ink: #fff8ea; --tilt: 2deg; }
+.vfoot__tag.is-2 { --tag: #2457d6; --tag-ink: #fff8ea; --tilt: -1.5deg; }
+.vfoot__tag::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--grain), var(--tag);
+  clip-path: polygon(2% 8%, 30% 0, 62% 6%, 98% 0, 100% 46%, 96% 100%, 60% 94%, 26% 100%, 0 92%, 3% 50%);
+  transform: rotate(var(--tilt)) scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.vfoot__tag:hover, .vfoot__tag:focus-visible { color: var(--tag-ink); outline: none; }
+.vfoot__tag:hover::before, .vfoot__tag:focus-visible::before { transform: rotate(var(--tilt)) scaleX(1); }
+
+/* taped index card */
+.vfoot__card {
+  position: relative;
+  padding: 26px 22px 22px 34px;
+  background:
+    linear-gradient(90deg, transparent 22px, rgba(229, 57, 43, 0.5) 22px 24px, transparent 24px),
+    repeating-linear-gradient(0deg, rgba(36, 87, 214, 0.18) 0 1px, transparent 1px 30px) 0 18px,
+    #fbf9f4;
+  color: #26221b;
+  box-shadow: 0 16px 26px rgba(0, 0, 0, 0.45);
+  transform: rotate(1.2deg);
+}
+.vfoot__tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 92px;
+  height: 26px;
+  background: linear-gradient(rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0)), rgba(225, 216, 192, 0.85);
+  clip-path: polygon(0 8%, 6% 0, 12% 10%, 18% 0, 100% 0, 96% 20%, 100% 40%, 95% 60%, 100% 80%, 96% 100%, 0 100%, 4% 78%, 0 56%, 5% 34%);
+  transform: translateX(-50%) rotate(-3deg);
+}
+.vfoot__card ul { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.vfoot__card li { display: flex; align-items: flex-start; gap: 10px; font: 400 15px/1.5 "Special Elite", "Courier New", monospace; overflow-wrap: break-word; min-width: 0; }
+.vfoot__card svg { flex: none; margin-top: 2px; color: #e5392b; }
+
+/* ---------- bottom ---------- */
+.vfoot__bottom { display: flex; justify-content: center; margin-top: 56px; }
+.vfoot__copy {
+  margin: 0;
+  padding: 0.55em 1em 0.5em;
+  border-radius: 3px;
+  background: linear-gradient(#232323, #0a0a0a);
+  color: rgba(239, 231, 212, 0.75);
+  font: 700 12px/1 "Oswald", "Bebas Neue", sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  box-shadow: 0 0 0 1px rgba(239, 231, 212, 0.12), 0 6px 12px rgba(0, 0, 0, 0.5);
+  transform: rotate(-1deg);
+  user-select: none;
+}
+
+@media (max-width: 900px) {
+  .vfoot__inner { grid-template-columns: 1fr 1fr; }
+  .vfoot__brand { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .vfoot { padding-top: 70px; }
+  .vfoot__inner { grid-template-columns: 1fr; }
+  .vfoot__name.vox-title { --h: 13vw; }
+  .vfoot__chip { width: 58px; height: 52px; }
+}
